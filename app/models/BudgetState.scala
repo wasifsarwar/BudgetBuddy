@@ -9,13 +9,6 @@ case class BudgetState(
 ) {
   def totalBills: Double = bills.values.sum
   def remaining: Double = income + balance - totalBills
-  
-  def aggregates: Map[String, Double] = Map(
-    "Total Bills" -> totalBills,
-    "Current Income" -> income,
-    "Bank Balance" -> balance,
-    "Remaining Balance" -> remaining
-  )
 }
 
 object BudgetState {

@@ -125,28 +125,10 @@ const App: React.FC = () => {
           
           <Grid item xs={12}>
             <Paper sx={{ p: 2 }}>
-              <Typography variant="h6">Financial Summary</Typography>
+              <Typography variant="h6">Summary</Typography>
               <Box sx={{ mt: 2 }}>
-                <Grid container spacing={2}>
-                  <Grid item xs={12} sm={6} md={3}>
-                    <Typography variant="subtitle2">Total Bills</Typography>
-                    <Typography color="error">${totalBills.toFixed(2)}</Typography>
-                  </Grid>
-                  <Grid item xs={12} sm={6} md={3}>
-                    <Typography variant="subtitle2">Current Income</Typography>
-                    <Typography color="primary">${budget.income.toFixed(2)}</Typography>
-                  </Grid>
-                  <Grid item xs={12} sm={6} md={3}>
-                    <Typography variant="subtitle2">Bank Balance</Typography>
-                    <Typography>${budget.balance.toFixed(2)}</Typography>
-                  </Grid>
-                  <Grid item xs={12} sm={6} md={3}>
-                    <Typography variant="subtitle2">Remaining Balance</Typography>
-                    <Typography color={remaining >= 0 ? "success.main" : "error.main"}>
-                      ${remaining.toFixed(2)}
-                    </Typography>
-                  </Grid>
-                </Grid>
+                <Typography>Total Bills: ${totalBills.toFixed(2)}</Typography>
+                <Typography>Remaining Balance: ${remaining.toFixed(2)}</Typography>
               </Box>
             </Paper>
           </Grid>
