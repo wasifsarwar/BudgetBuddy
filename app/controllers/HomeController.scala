@@ -1,12 +1,14 @@
+
 package controllers
 
 import javax.inject._
 import play.api.mvc._
 import play.api.libs.json._
 import models.BudgetState
+import play.api.libs.cors.CORSActionBuilder
 
 @Singleton
-class HomeController @Inject()(val controllerComponents: ControllerComponents) 
+class HomeController @Inject()(val controllerComponents: ControllerComponents, cors: CORSActionBuilder) 
   extends BaseController {
 
   private var budgetState = BudgetState(
@@ -26,11 +28,11 @@ class HomeController @Inject()(val controllerComponents: ControllerComponents)
     )
   )
 
-  def index() = Action { implicit request: Request[AnyContent] =>
-    Ok(views.html.index(budgetState))
+  def getBudget() = cors.Action {
+    Ok(Json.toJson(budgetState))
   }
 
-  def updateBudget() = Action(parse.json) { request =>
+  def updateBudget() = cors.Action(parse.json) { request =>
     request.body.validate[BudgetState].map { newState =>
       budgetState = newState
       Ok(Json.toJson(budgetState))

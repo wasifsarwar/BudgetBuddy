@@ -1,0 +1,141 @@
+
+import React, { useState, useEffect } from 'react';
+import { Box, Container, Grid, TextField, Typography, Paper } from '@mui/material';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
+
+interface Bills {
+  [key: string]: number;
+}
+
+interface BudgetState {
+  income: number;
+  balance: number;
+  bills: Bills;
+}
+
+const theme = createTheme();
+
+const App: React.FC = () => {
+  const [budget, setBudget] = useState<BudgetState>({
+    income: 0,
+    balance: 0,
+    bills: {
+      'Rent/Mortgage': 0,
+      'Utilities': 0,
+      'Groceries': 0,
+      'Transportation': 0,
+      'Insurance': 0,
+      'Phone/Internet': 0,
+      'Entertainment': 0,
+      'Healthcare': 0,
+      'Savings': 0,
+      'Miscellaneous': 0
+    }
+  });
+
+  useEffect(() => {
+    fetchBudget();
+  }, []);
+
+  const fetchBudget = async () => {
+    try {
+      const response = await fetch('http://0.0.0.0:9000/api/budget');
+      const data = await response.json();
+      setBudget(data);
+    } catch (error) {
+      console.error('Error fetching budget:', error);
+    }
+  };
+
+  const updateBudget = async () => {
+    try {
+      await fetch('http://0.0.0.0:9000/api/budget', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(budget),
+      });
+    } catch (error) {
+      console.error('Error updating budget:', error);
+    }
+  };
+
+  const handleInputChange = (field: string, value: string) => {
+    const numValue = parseFloat(value) || 0;
+    if (field === 'income' || field === 'balance') {
+      setBudget(prev => ({ ...prev, [field]: numValue }));
+    } else {
+      setBudget(prev => ({
+        ...prev,
+        bills: { ...prev.bills, [field]: numValue }
+      }));
+    }
+  };
+
+  const totalBills = Object.values(budget.bills).reduce((a, b) => a + b, 0);
+  const remaining = budget.income + budget.balance - totalBills;
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
+        <Typography variant="h3" gutterBottom>Budget Tracker</Typography>
+        
+        <Grid container spacing={3}>
+          <Grid item xs={12} md={4}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h6">Income & Balance</Typography>
+              <TextField
+                fullWidth
+                label="Monthly Income"
+                type="number"
+                value={budget.income}
+                onChange={(e) => handleInputChange('income', e.target.value)}
+                sx={{ mt: 2 }}
+              />
+              <TextField
+                fullWidth
+                label="Current Balance"
+                type="number"
+                value={budget.balance}
+                onChange={(e) => handleInputChange('balance', e.target.value)}
+                sx={{ mt: 2 }}
+              />
+            </Paper>
+          </Grid>
+          
+          <Grid item xs={12} md={8}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h6">Monthly Bills</Typography>
+              <Grid container spacing={2}>
+                {Object.entries(budget.bills).map(([category, amount]) => (
+                  <Grid item xs={12} sm={6} key={category}>
+                    <TextField
+                      fullWidth
+                      label={category}
+                      type="number"
+                      value={amount}
+                      onChange={(e) => handleInputChange(category, e.target.value)}
+                    />
+                  </Grid>
+                ))}
+              </Grid>
+            </Paper>
+          </Grid>
+          
+          <Grid item xs={12}>
+            <Paper sx={{ p: 2 }}>
+              <Typography variant="h6">Summary</Typography>
+              <Box sx={{ mt: 2 }}>
+                <Typography>Total Bills: ${totalBills.toFixed(2)}</Typography>
+                <Typography>Remaining Balance: ${remaining.toFixed(2)}</Typography>
+              </Box>
+            </Paper>
+          </Grid>
+        </Grid>
+      </Container>
+    </ThemeProvider>
+  );
+};
+
+export default App;
