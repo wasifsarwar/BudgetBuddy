@@ -13,19 +13,7 @@ class HomeController @Inject()(val controllerComponents: ControllerComponents, c
 
   private var budgetState = BudgetState(
     income = 0.0,
-    balance = 0.0,
-    bills = Map(
-      "Rent/Mortgage" -> 0.0,
-      "Utilities" -> 0.0,
-      "Groceries" -> 0.0,
-      "Transportation" -> 0.0,
-      "Insurance" -> 0.0,
-      "Phone/Internet" -> 0.0,
-      "Entertainment" -> 0.0,
-      "Healthcare" -> 0.0,
-      "Savings" -> 0.0,
-      "Miscellaneous" -> 0.0
-    )
+    balance = 0.0
   )
 
   def getBudget() = cors.Action {
