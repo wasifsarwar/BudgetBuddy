@@ -14,6 +14,8 @@ class HomeController @Inject()(val controllerComponents: ControllerComponents, c
   private var budgetState = BudgetState(
     income = 0.0,
     balance = 0.0,
+    startDate = java.time.LocalDate.now.toString,
+    endDate = java.time.LocalDate.now.plusDays(14).toString,
     bills = Map(
       "Citi - Costco" -> 0.0,
       "Discover - somail" -> 0.0,

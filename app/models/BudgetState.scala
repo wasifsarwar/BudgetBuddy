@@ -2,10 +2,13 @@
 package models
 
 import play.api.libs.json._
+import java.time.LocalDate
 
 case class BudgetState(
   income: Double,
   balance: Double,
+  startDate: String,
+  endDate: String,
   bills: Map[String, Double] = Map(
     "Citi - Costco" -> 0.0,
     "Discover - somail" -> 0.0,
@@ -30,12 +33,13 @@ case class BudgetState(
   )
 ) {
   def totalBills: Double = bills.values.sum
+  def biweeklyIncome: Double = income / 2
   def remaining: Double = income + balance - totalBills
   def monthlySavings: Double = income - totalBills
   
   def aggregates: Map[String, Double] = Map(
     "Total Bills" -> totalBills,
-    "Current Income" -> income,
+    "Biweekly Income" -> biweeklyIncome,
     "Bank Balance" -> balance,
     "Remaining Balance" -> remaining
   )
