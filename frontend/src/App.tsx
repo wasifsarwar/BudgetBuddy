@@ -20,16 +20,26 @@ const App: React.FC = () => {
     income: 0,
     balance: 0,
     bills: {
-      'Rent/Mortgage': 0,
-      'Utilities': 0,
-      'Groceries': 0,
-      'Transportation': 0,
-      'Insurance': 0,
-      'Phone/Internet': 0,
-      'Entertainment': 0,
-      'Healthcare': 0,
-      'Savings': 0,
-      'Miscellaneous': 0
+      'Citi - Costco': 0,
+      'Discover - somail': 0,
+      'Amazon - Chase': 0,
+      'Apple - Jennifer': 0,
+      'Nordstrom': 0,
+      'Amex - Delta': 0,
+      'Amex-Home': 0,
+      'Discover - Home': 0,
+      'Citi': 0,
+      'US BANK': 0,
+      'APT BILLS': 0,
+      'SAVINGS': 0,
+      'Aflmly 122': 0,
+      'Care Credit': 0,
+      'Inspired Dentistry': 0,
+      'Cox': 0,
+      'Summit / Geico': 0,
+      'RENT': 0,
+      'Malik Cost': 0,
+      'Verizon': 0
     }
   });
 
