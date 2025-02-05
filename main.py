@@ -15,26 +15,29 @@ st.set_page_config(
 if 'bills' not in st.session_state:
     st.session_state.bills = {
         'Citi - Costco': 0.0,
-        'Discover - somail': 0.0,
+        'Discover - Sornali': 0.0,
         'Amazon - Chase': 0.0,
-        'Apple - Jennifer': 0.0,
+        'Apple - Goldman Sachs': 0.0,
         'Nordstrom': 0.0,
         'Amex - Delta': 0.0,
-        'Amex-Home': 0.0,
-        'Discover - Home': 0.0,
-        'Citi': 0.0,
-        'US BANK': 0.0,
-        'APT BILLS': 0.0,
-        'SAVINGS': 0.0,
-        'Aflmly 122': 0.0,
+        'Amex - Ammu': 0.0,
+        'Discover - Ammu': 0.0,
+        'Citi - Sornali': 0.0,
+        'US-Bank': 0.0,
+        'Apartment APS Bill': 0.0,
+        'Savings': 0.0,
+        'Verizon': 0.0,
+        'Xfinity': 0.0,
         'Care Credit': 0.0,
         'Inspired Dentistry': 0.0,
         'Cox': 0.0,
-        'Shannon': 0.0,
-        'RENT': 0.0,
-        'Malak': 0.0,
-        'Dr Sur': 0.0,
-        'Verizon': 0.0
+        'Subaru': 0.0,
+        'Insurance': 0.0,
+        'Rent': 0.0,
+        'Shannon Sessions': 0.0,
+        'Dr Sur Sessions': 0.0,
+        'Dr Malak Sessions': 0.0,
+        'Tesla (lease + FSD)': 0.0
     }
 
 # Custom CSS
@@ -90,7 +93,7 @@ with col3:
     st.subheader("Financial Summary")
     total_bills = sum(st.session_state.bills.values())
     biweekly_income = income / 2 if valid_income else 0
-    
+
     st.metric("Total Bills", format_currency(total_bills), delta=-total_bills)
     st.metric("Biweekly Income", format_currency(biweekly_income), delta=biweekly_income)
     st.metric("Bank Balance", format_currency(balance))
@@ -105,10 +108,10 @@ st.header("Biweekly Bills")
 # Create a form for bill inputs
 with st.form("bill_form"):
     col1, col2 = st.columns(2)
-    
+
     categories = list(st.session_state.bills.keys())
     half = len(categories) // 2
-    
+
     with col1:
         for category in categories[:half]:
             bill_input = st.text_input(
@@ -120,7 +123,7 @@ with st.form("bill_form"):
                 st.session_state.bills[category] = bill_amount
             elif bill_input != "0":
                 st.error(f"Please enter a valid amount for {category}")
-    
+
     with col2:
         for category in categories[half:]:
             bill_input = st.text_input(
