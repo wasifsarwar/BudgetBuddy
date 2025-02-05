@@ -11,32 +11,36 @@ case class BudgetState(
   endDate: String,
   bills: Map[String, Double] = Map(
     "Citi - Costco" -> 0.0,
-    "Discover - somail" -> 0.0,
+    "Discover - Sornali" -> 0.0,
     "Amazon - Chase" -> 0.0,
-    "Apple - Jennifer" -> 0.0,
+    "Apple - Goldman Sachs" -> 0.0,
     "Nordstrom" -> 0.0,
     "Amex - Delta" -> 0.0,
-    "Amex-Home" -> 0.0,
-    "Discover - Home" -> 0.0,
-    "Citi" -> 0.0,
-    "US BANK" -> 0.0,
-    "APT BILLS" -> 0.0,
-    "SAVINGS" -> 0.0,
-    "Aflmly 122" -> 0.0,
+    "Amex - Ammu" -> 0.0,
+    "Discover - Ammu" -> 0.0,
+    "Citi - Sornali" -> 0.0,
+    "US-Bank" -> 0.0,
+    "Apartment APS Bill" -> 0.0,
+    "Savings" -> 0.0,
+    "Verizon" -> 0.0,
+    "Xfinity" -> 0.0,
     "Care Credit" -> 0.0,
     "Inspired Dentistry" -> 0.0,
     "Cox" -> 0.0,
-    "Summit / Geico" -> 0.0,
-    "RENT" -> 0.0,
-    "Malik Cost" -> 0.0,
-    "Verizon" -> 0.0
+    "Subaru" -> 0.0,
+    "Insurance" -> 0.0,
+    "Rent" -> 0.0,
+    "Shannon Sessions" -> 0.0,
+    "Dr Sur Sessions" -> 0.0,
+    "Dr Malak Sessions" -> 0.0,
+    "Tesla (lease + FSD)" -> 0.0
   )
 ) {
   def totalBills: Double = bills.values.sum
-  def biweeklyIncome: Double = income / 2
+  def biweeklyIncome: Double = income
   def remaining: Double = income + balance - totalBills
   def monthlySavings: Double = income - totalBills
-  
+
   def aggregates: Map[String, Double] = Map(
     "Total Bills" -> totalBills,
     "Biweekly Income" -> biweeklyIncome,

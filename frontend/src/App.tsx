@@ -21,25 +21,29 @@ const App: React.FC = () => {
     balance: 0,
     bills: {
       'Citi - Costco': 0,
-      'Discover - somail': 0,
+      'Discover - Sornali': 0,
       'Amazon - Chase': 0,
-      'Apple - Jennifer': 0,
+      'Apple - Goldman Sachs': 0,
       'Nordstrom': 0,
       'Amex - Delta': 0,
-      'Amex-Home': 0,
-      'Discover - Home': 0,
-      'Citi': 0,
-      'US BANK': 0,
-      'APT BILLS': 0,
-      'SAVINGS': 0,
-      'Aflmly 122': 0,
+      'Amex - Ammu': 0,
+      'Discover - Ammu': 0,
+      'Citi - Sornali': 0,
+      'US-Bank': 0,
+      'Apartment APS Bill': 0,
+      'Savings': 0,
+      'Verizon': 0,
+      'Xfinity': 0,
       'Care Credit': 0,
       'Inspired Dentistry': 0,
       'Cox': 0,
-      'Summit / Geico': 0,
-      'RENT': 0,
-      'Malik Cost': 0,
-      'Verizon': 0
+      'Subaru': 0,
+      'Insurance': 0,
+      'Rent': 0,
+      'Shannon Sessions': 0,
+      'Dr Sur Sessions': 0,
+      'Dr Malak Sessions': 0,
+      'Tesla (lease + FSD)': 0
     }
   });
 
@@ -90,7 +94,7 @@ const App: React.FC = () => {
     <ThemeProvider theme={theme}>
       <Container maxWidth="lg" sx={{ mt: 4, mb: 4 }}>
         <Typography variant="h3" gutterBottom>Budget Tracker</Typography>
-        
+
         <Grid container spacing={3}>
           <Grid item xs={12} md={4}>
             <Paper sx={{ p: 2 }}>
@@ -113,7 +117,7 @@ const App: React.FC = () => {
               />
             </Paper>
           </Grid>
-          
+
           <Grid item xs={12} md={8}>
             <Paper sx={{ p: 2 }}>
               <Typography variant="h6">Monthly Bills</Typography>
@@ -132,7 +136,7 @@ const App: React.FC = () => {
               </Grid>
             </Paper>
           </Grid>
-          
+
           <Grid item xs={12}>
             <Paper sx={{ p: 2 }}>
               <Typography variant="h6">Financial Summary</Typography>
