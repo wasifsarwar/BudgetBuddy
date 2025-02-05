@@ -130,21 +130,25 @@ const App: React.FC = () => {
                 <Grid container spacing={2}>
                   <Grid item xs={12} sm={6} md={3}>
                     <Typography variant="subtitle2">Total Bills</Typography>
-                    <Typography color="error">${totalBills.toFixed(2)}</Typography>
+                    <Typography color="error" variant="h5">${totalBills.toFixed(2)}</Typography>
+                    <Typography variant="caption" color="text.secondary">Monthly Expenses</Typography>
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Typography variant="subtitle2">Current Income</Typography>
-                    <Typography color="primary">${budget.income.toFixed(2)}</Typography>
+                    <Typography color="primary" variant="h5">${budget.income.toFixed(2)}</Typography>
+                    <Typography variant="caption" color="text.secondary">Monthly Income</Typography>
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Typography variant="subtitle2">Bank Balance</Typography>
-                    <Typography>${budget.balance.toFixed(2)}</Typography>
+                    <Typography variant="h5">${budget.balance.toFixed(2)}</Typography>
+                    <Typography variant="caption" color="text.secondary">Current Balance</Typography>
                   </Grid>
                   <Grid item xs={12} sm={6} md={3}>
                     <Typography variant="subtitle2">Remaining Balance</Typography>
-                    <Typography color={remaining >= 0 ? "success.main" : "error.main"}>
+                    <Typography color={remaining >= 0 ? "success.main" : "error.main"} variant="h5">
                       ${remaining.toFixed(2)}
                     </Typography>
+                    <Typography variant="caption" color="text.secondary">After Bills</Typography>
                   </Grid>
                 </Grid>
               </Box>

@@ -67,11 +67,16 @@ with col2:
         st.error("Please enter a valid balance amount")
 
 with col3:
-    st.subheader("Summary")
+    st.subheader("Financial Summary")
     total_bills = sum(st.session_state.bills.values())
-    st.metric("Total Bills", format_currency(total_bills))
+    
+    # Display metrics with delta indicators
+    st.metric("Total Bills", format_currency(total_bills), delta=-total_bills)
+    st.metric("Current Income", format_currency(income), delta=income)
+    st.metric("Bank Balance", format_currency(balance))
     remaining = income + balance - total_bills
-    st.metric("Remaining Balance", format_currency(remaining))
+    st.metric("Remaining Balance", format_currency(remaining), 
+              delta=remaining, delta_color="normal")
 
 # Bills Section
 st.markdown("---")
