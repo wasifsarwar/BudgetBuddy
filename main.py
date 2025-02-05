@@ -28,9 +28,10 @@ if 'bills' not in st.session_state:
         'Care Credit': 0.0,
         'Inspired Dentistry': 0.0,
         'Cox': 0.0,
-        'Summit / Geico': 0.0,
+        'Shannon': 0.0,
         'RENT': 0.0,
-        'Malik Cost': 0.0,
+        'Malak': 0.0,
+        'Dr Sur': 0.0,
         'Verizon': 0.0
     }
 
