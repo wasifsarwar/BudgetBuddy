@@ -7,8 +7,8 @@ lazy val root = (project in file("."))
   .settings(
     libraryDependencies ++= Seq(
       guice,
-      "com.typesafe.play" %% "play-slick" % "5.0.0",
-      "com.typesafe.play" %% "play-json" % "2.9.2",
+      "com.typesafe.play" %% "play-slick" % "5.4.0",
+      "com.typesafe.play" %% "play-json" % "2.10.8",
       "org.scalatestplus.play" %% "scalatestplus-play" % "5.1.0" % Test,
       "com.h2database" % "h2" % "1.4.200"
     )
