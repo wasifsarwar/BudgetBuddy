@@ -1,0 +1,70 @@
+name: BudgetBuddy
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  streamlit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+          python-version: ${{ matrix.python }}
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Exercise budget calculations in Streamlit
+        run: |
+          uv run --locked python - <<'PY'
+          from streamlit.testing.v1 import AppTest
+          app = AppTest.from_file("main.py", default_timeout=30).run()
+          assert not app.exception, app.exception
+          app.text_input[0].set_value("1,000")
+          app.text_input[1].set_value("125")
+          app.run()
+          assert not app.exception, app.exception
+          assert app.metric[-1].value == "$1,125.00"
+          app.text_input[2].set_value("25")
+          app.button[0].click().run()
+          app.run()
+          assert not app.exception, app.exception
+          assert app.metric[-1].value == "$1,100.00"
+          PY
+      - name: Audit all locked Python dependencies for this interpreter
+        run: |
+          uv export --locked --no-emit-project -o "$RUNNER_TEMP/requirements.txt" > /dev/null
+          uvx pip-audit --require-hashes --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run build
+      - run: npm audit
