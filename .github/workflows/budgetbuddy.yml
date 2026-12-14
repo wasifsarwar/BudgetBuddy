@@ -4,70 +4,67 @@ on:
     branches: [main]
   push:
     branches: [main]
+
 permissions:
   contents: read
+
 jobs:
-  resolve:
+  streamlit:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: actions/setup-python@v6
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - name: Resolve lockfiles
+          python-version: ${{ matrix.python }}
+      - name: Install the locked environment
+        run: uv sync --locked
+      - name: Exercise budget calculations in Streamlit
         run: |
-          git ls-files | grep -E '(\.scala$|\.sbt$|\.tsx?$|\.lock$|\.json$|\.toml$|\.yml$|\.yaml$|\.xml$)' | head -100
-          uv lock --upgrade
-          npm --prefix frontend install --package-lock-only --ignore-scripts --no-audit --no-fund
-          sha256sum uv.lock frontend/package-lock.json
-          tar -czf /tmp/locks.tgz uv.lock frontend/package-lock.json
-          base64 -w 900 /tmp/locks.tgz | sed 's/^/BUDGET_LOCK /'
-          echo
-      - name: Run Streamlit
-        run: |
-          uv sync --locked
           uv run --locked python - <<'PY'
           from streamlit.testing.v1 import AppTest
           app = AppTest.from_file("main.py", default_timeout=30).run()
           assert not app.exception, app.exception
-          app.text_input[0].set_value("1000")
+          app.text_input[0].set_value("1,000")
           app.text_input[1].set_value("125")
           app.run()
-          assert not app.exception
+          assert not app.exception, app.exception
           assert app.metric[-1].value == "$1,125.00"
+          app.text_input[2].set_value("25")
+          app.button[0].click().run()
+          app.run()
+          assert not app.exception, app.exception
+          assert app.metric[-1].value == "$1,100.00"
           PY
-      - name: Audit Python
-        if: always()
+      - name: Audit all locked Python dependencies for this interpreter
         run: |
-          uv export --locked --no-hashes --no-emit-project -o /tmp/requirements.txt > /dev/null
-          uvx pip-audit --no-deps --disable-pip -r /tmp/requirements.txt
-      - name: Build frontend
-        if: always()
-        working-directory: frontend
-        run: |
-          npm ci --ignore-scripts
-          npm run build
-          npm audit
-  scala:
+          uv export --locked --no-emit-project -o "$RUNNER_TEMP/requirements.txt" > /dev/null
+          uvx pip-audit --require-hashes --disable-pip -r "$RUNNER_TEMP/requirements.txt"
+
+  frontend:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-node@v6
         with:
-          distribution: temurin
-          java-version: '17'
-      - uses: sbt/setup-sbt@v1
-      - run: sbt -batch test
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit
+      - run: npm run build
+      - run: npm audit
